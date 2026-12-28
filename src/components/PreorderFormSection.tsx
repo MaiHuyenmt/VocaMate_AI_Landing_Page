@@ -1,0 +1,87 @@
+import { useState, type FormEvent } from "react";
+import { vocamateConfig, type PackageId } from "../data/vocamate";
+
+interface Props {
+  selectedPackage: PackageId;
+  onSelect: (id: PackageId) => void;
+  onSuccess: () => void;
+}
+
+interface Lead {
+  name: string;
+  phone: string;
+  age: string;
+  packageId: PackageId;
+  createdAt: string;
+}
+
+export function PreorderFormSection({ selectedPackage, onSelect, onSuccess }: Props) {
+  const [status, setStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const { preorderForm, pricing, sheetsWebhookUrl } = vocamateConfig;
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const lead: Lead = {
+      name: String(data.get("name") ?? "").trim(),
+      phone: String(data.get("phone") ?? "").trim(),
+      age: String(data.get("age") ?? ""),
+      packageId: selectedPackage,
+      createdAt: new Date().toISOString()
+    };
+    setSubmitting(true);
+    setStatus("");
+
+    try {
+      const parsed = JSON.parse(localStorage.getItem("vocamate-leads") ?? "[]");
+      const stored = (Array.isArray(parsed) ? parsed : []) as Lead[];
+      stored.push(lead);
+      localStorage.setItem("vocamate-leads", JSON.stringify(stored));
+
+      if (sheetsWebhookUrl) {
+        try {
+          await fetch(sheetsWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(lead)
+          });
+          setStatus(preorderForm.success);
+        } catch {
+          setStatus("Đã lưu đăng ký trên thiết bị này. Kết nối Google Sheets đang tạm lỗi — đội ngũ sẽ kiểm tra lại.");
+        }
+      } else {
+        setStatus(preorderForm.success);
+      }
+      onSuccess();
+      form.reset();
+    } catch {
+      setStatus("Không thể lưu đăng ký. Anh/chị vui lòng thử lại.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="preorder-form" className="bg-[#FFF4EC] py-20">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:items-center lg:px-10">
+        <div>
+          <p className="text-sm font-black uppercase tracking-wide text-[#2E8F83]">Giữ suất trước — chọn gói sau</p>
+          <h2 className="mt-4 text-4xl font-black leading-tight text-[#1F2937]">{preorderForm.title}</h2>
+          <p className="mt-5 text-slate-600">Điền 4 thông tin dưới đây. Đội ngũ sẽ gửi xác nhận qua Zalo và cập nhật khi bản chạy thử Tháng 3 sẵn sàng.</p>
+          <p className="mt-5 rounded-2xl bg-white p-4 text-sm font-bold text-[#246F67]">✓ Không cần thanh toán ngay — chỉ đăng ký quan tâm.</p>
+        </div>
+        <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-xl md:p-8">
+          <label className="block text-sm font-bold">Họ tên / Cách gọi<input name="name" required placeholder="Nguyễn Văn A" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-[#2E8F83]" /></label>
+          <label className="mt-4 block text-sm font-bold">Số điện thoại / Zalo<input name="phone" required pattern="[0-9+ ]{9,15}" placeholder="0900 000 000" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-[#2E8F83]" /></label>
+          <label className="mt-4 block text-sm font-bold">Độ tuổi của bé<select name="age" required defaultValue="" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-[#2E8F83]"><option value="" disabled>Chọn độ tuổi</option>{preorderForm.ageOptions.map((age) => <option key={age}>{age}</option>)}</select></label>
+          <label className="mt-4 block text-sm font-bold">Gói ưu đãi<select value={selectedPackage} onChange={(event) => onSelect(event.target.value as PackageId)} required className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-[#2E8F83]">{pricing.packages.map((pkg) => <option key={pkg.id} value={pkg.id}>{pkg.shortName}</option>)}</select></label>
+          <button disabled={submitting} className="mt-6 w-full rounded-2xl bg-[#E66B50] px-5 py-4 font-black text-white shadow-lg shadow-orange-200 disabled:opacity-60">{submitting ? "Đang xác nhận..." : "Xác nhận giữ suất ưu đãi →"}</button>
+          <p role="status" className="mt-4 min-h-6 text-center text-sm font-bold text-[#246F67]">{status}</p>
+        </form>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,126 @@
+export type PackageId = "super" | "early" | "pioneer" | "standard";
+
+export interface PreorderPackage {
+  id: PackageId;
+  name: string;
+  shortName: string;
+  discount: number;
+  price: number;
+  originalPrice: number;
+  quantity: string;
+  benefits: string[];
+  featured?: boolean;
+}
+
+export const vocamateConfig = {
+  brand: "VocaMate AI",
+  sheetsWebhookUrl: import.meta.env.VITE_SHEETS_WEBHOOK_URL ?? "",
+  images: {
+    hero: "/images/vocamate-hero.webp",
+    infographic: "/images/vocamate-infographic.jpg",
+    fallback: "/images/fallback.svg"
+  },
+  hero: {
+    tagline: "DÀNH CHO BÉ 4–8 TUỔI • HỌC TIẾNG ANH KHÔNG MÀN HÌNH",
+    headline: "VocaMate AI — Máy đọc thẻ AI giúp bé phát âm chuẩn bản xứ mà không cần điện thoại",
+    subheadline: "Quẹt thẻ là học, AI lắng nghe và sửa trực tiếp từng lỗi phát âm (như mất âm cuối) theo thời gian thực. Bảo vệ đôi mắt của con, giải phóng nỗi lo kèm học mỗi tối cho bố mẹ.",
+    benefits: [
+      { title: "100% không màn hình", text: "Tránh cận thị, không còn cảnh con lén bấm sang YouTube hay game." },
+      { title: "AI sửa phát âm chuẩn xác", text: "Nhận diện giọng trẻ em, phản hồi ngay qua giọng đọc khích lệ và đèn báo màu." },
+      { title: "Học như chơi, lâu chán", text: "Thiết kế nhỏ gọn, thay đổi phụ kiện skin và mở rộng kho thẻ theo sở thích." }
+    ]
+  },
+  painPoints: {
+    title: "Muốn con giỏi phát âm sớm, nhưng bố mẹ đang mắc kẹt ở đâu?",
+    items: [
+      { title: "Dùng App trên điện thoại/iPad", text: "Con dễ mỏi mắt, tăng nguy cơ cận thị và chỉ cần bố mẹ quay đi là tự chuyển sang xem hoạt hình, chơi game." },
+      { title: "Bố mẹ tự dạy bằng sách/thẻ giấy", text: "Đi làm về muộn chỉ rảnh 15–20 phút mỗi tối; nhiều bố mẹ không tự tin phát âm chuẩn nên sợ dạy sai cho con từ gốc." },
+      { title: "Mua máy đọc thẻ giá rẻ (~150k)", text: "Máy chỉ đọc 1 chiều, không nghe được bé đọc đúng hay sai để sửa, con chơi vài hôm là chán bỏ xó." }
+    ]
+  },
+  solution: {
+    title: "3 bước đơn giản để bé tự giác luyện nói mỗi ngày",
+    steps: [
+      { title: "Quẹt thẻ", text: "Chọn chủ đề con yêu thích và quẹt thẻ vào máy." },
+      { title: "Nghe & Đọc theo", text: "Bé nghe phát âm chuẩn và bắt chước ngay." },
+      { title: "AI chấm & Sửa lỗi ngay", text: "Đèn xanh / vàng / hồng cùng giọng khích lệ giúp bé sửa từng lỗi." }
+    ],
+    comparison: [
+      ["Bảo vệ mắt (Không màn hình)", "Có", "Không", "Có"],
+      ["AI nghe & sửa phát âm cho bé", "Không", "Có", "Có"],
+      ["Chống xao nhãng (YouTube/Game)", "Có", "Không", "Có"],
+      ["Báo cáo tiến độ cho bố mẹ", "Không", "Có", "Có (qua Web/App)"]
+    ]
+  },
+  ecosystem: {
+    title: "Một chiếc máy nhỏ, mở ra cả thế giới tiếng Anh theo từng giai đoạn của bé",
+    standard: ["01 Máy VocaMate AI (nhựa ABS, bo góc, pin sạc)", "100 thẻ từ vựng nền tảng", "Cáp sạc + HDSD nhanh"],
+    extension: ["Kho thẻ chủ đề: Gia đình, Trường học, Phương tiện, Động vật, Cambridge Starters...", "Phụ kiện Skin cá nhân hóa: ốp silicon, mũ, áo, kính", "Web/App theo dõi cho bố mẹ"]
+  },
+  pricing: {
+    title: "Đồng hành cùng VocaMate AI từ những phiên bản đầu tiên",
+    description: "Đặt trước càng sớm, ưu đãi càng sâu. Giữ suất 0đ để khảo sát; chỉ cọc 50.000đ khi chính thức mở.",
+    initialRegistered: 48,
+    target: 100,
+    packages: [
+      {
+        id: "super",
+        name: "Super Early Bird",
+        shortName: "Super Early Bird -30%",
+        discount: 30,
+        price: 560000,
+        originalPrice: 800000,
+        quantity: "20 suất đầu tiên",
+        benefits: ["Bộ gốc + 01 bộ Skin tự chọn", "Ưu tiên nhận máy sớm nhất", "Mời test bản POC"],
+        featured: true
+      },
+      {
+        id: "early",
+        name: "Early Bird",
+        shortName: "Early Bird -20%",
+        discount: 20,
+        price: 640000,
+        originalPrice: 800000,
+        quantity: "30 suất tiếp theo",
+        benefits: ["Bộ gốc + 01 bộ thẻ mở rộng (50 thẻ)", "Ưu tiên giao hàng đợt 1"]
+      },
+      {
+        id: "pioneer",
+        name: "Người Tiên Phong (Pioneer)",
+        shortName: "Pioneer -10%",
+        discount: 10,
+        price: 720000,
+        originalPrice: 800000,
+        quantity: "50 suất tiếp theo",
+        benefits: ["Bộ gốc", "Dùng thử 3 tháng báo cáo nâng cao"]
+      },
+      {
+        id: "standard",
+        name: "Đặt Trước Tiêu Chuẩn",
+        shortName: "Tiêu chuẩn -5%",
+        discount: 5,
+        price: 760000,
+        originalPrice: 800000,
+        quantity: "Không giới hạn (đến hết T8)",
+        benefits: ["Bộ gốc", "Miễn phí vận chuyển toàn quốc"]
+      }
+    ] satisfies PreorderPackage[],
+    policy: ["Giữ suất 0đ trong giai đoạn khảo sát / cọc 50.000đ", "Không thu đủ tiền trước khi giao", "Hoàn cọc 100% trong 24h nếu đổi ý", "Bảo hành 1 đổi 1 trong 30 ngày"]
+  },
+  roadmap: {
+    title: "Khi nào bé sẽ được cầm VocaMate AI trên tay?",
+    milestones: [
+      { date: "Tháng 03/2027", title: "POC & vỏ 3D", text: "Hoàn thiện nguyên mẫu chạy thử và thiết kế vỏ." },
+      { date: "Tháng 06/2027", title: "Pre-order chính thức", text: "Mở đặt trước chính thức và xác nhận số lượng." },
+      { date: "Tháng 09/2027", title: "Ra mắt & giao hàng", text: "Giao máy theo thứ tự đăng ký và gói ưu đãi." }
+    ]
+  },
+  preorderForm: {
+    title: "Giữ ngay suất ưu đãi giảm tới 30% cho bé!",
+    success: "Cảm ơn anh/chị đã đăng ký giữ suất cùng VocaMate AI! Đội ngũ dự án sẽ gửi xác nhận qua Zalo và cập nhật ngay khi bản chạy thử Tháng 3 sẵn sàng.",
+    ageOptions: ["4–6 tuổi", "7–8 tuổi", "Khác"]
+  }
+} as const;
+
+export const formatCurrency = (value: number) =>
+  new Intl.NumberFormat("vi-VN").format(value) + "đ";
