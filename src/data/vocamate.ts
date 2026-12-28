@@ -42,7 +42,7 @@ export const vocamateConfig = {
     items: [
       { title: "Dùng App trên điện thoại/iPad", text: "Con dễ mỏi mắt, tăng nguy cơ cận thị và chỉ cần bố mẹ quay đi là tự chuyển sang xem hoạt hình, chơi game." },
       { title: "Bố mẹ tự dạy bằng sách/thẻ giấy", text: "Đi làm về muộn chỉ rảnh 15–20 phút mỗi tối; nhiều bố mẹ không tự tin phát âm chuẩn nên sợ dạy sai cho con từ gốc." },
-      { title: "Mua máy đọc thẻ giá rẻ (~150k)", text: "Máy chỉ đọc 1 chiều, không nghe được bé đọc đúng hay sai để sửa, con chơi vài hôm là chán bỏ xó." }
+      { title: "Mua máy đọc thẻ giá rẻ", text: "Máy chỉ đọc 1 chiều, không nghe được bé đọc đúng hay sai để sửa, con chơi vài hôm là chán bỏ xó." }
     ]
   },
   solution: {
