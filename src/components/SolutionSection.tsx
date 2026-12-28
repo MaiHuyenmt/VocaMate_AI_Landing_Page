@@ -20,7 +20,7 @@ export function SolutionSection() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead><tr className="bg-[#1F2937] text-white"><th className="p-4">Tiêu chí</th><th className="p-4">Máy đọc thẻ thường</th><th className="p-4">App điện thoại / iPad</th><th className="bg-[#2E8F83] p-4">VocaMate AI</th></tr></thead>
-              <tbody>{solution.comparison.map((row) => <tr key={row[0]} className="border-t border-slate-100">{row.map((cell, index) => <td key={cell} className={`p-4 ${index === 3 ? "bg-[#EFF9F7] font-bold text-[#246F67]" : cell === "Không" ? "font-bold text-red-600" : index === 0 ? "font-bold" : "text-slate-600"}`}>{cell}</td>)}</tr>)}</tbody>
+              <tbody>{solution.comparison.map((row) => <tr key={row[0]} className="border-t border-slate-100">{row.map((cell, index) => <td key={cell} className={`p-4 ${index === 3 ? "bg-[#EFF9F7] font-bold text-[#246F67]" : cell === "Không" ? "font-bold text-[#DC2626]" : index === 0 ? "font-bold" : "text-slate-600"}`}>{cell}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </div>
