@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { PainPointsSection } from "./components/PainPointsSection";
@@ -10,19 +10,44 @@ import { PreorderFormSection } from "./components/PreorderFormSection";
 import { Footer } from "./components/Footer";
 import { vocamateConfig, type PackageId } from "./data/vocamate";
 
-const getLocalLeadCount = () => {
-  try {
-    const parsed = JSON.parse(localStorage.getItem("vocamate-leads") ?? "[]");
-    return Array.isArray(parsed) ? parsed.length : 0;
-  } catch {
-    return 0;
-  }
-};
+interface SheetCountResponse {
+  status: "ok" | "error";
+  count?: number;
+}
+
+const getSheetLeadCount = () =>
+  new Promise<number>((resolve) => {
+    const callbackName = `vocamateCount_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const global = window as unknown as Record<string, (data: SheetCountResponse) => void>;
+    const script = document.createElement("script");
+    let settled = false;
+
+    const finish = (count: number) => {
+      if (settled) return;
+      settled = true;
+      delete global[callbackName];
+      script.remove();
+      resolve(count);
+    };
+
+    global[callbackName] = (data) => finish(data.status === "ok" ? Number(data.count ?? 0) : 0);
+    script.onerror = () => finish(0);
+    script.src = `${vocamateConfig.sheetsWebhookUrl}${vocamateConfig.sheetsWebhookUrl.includes("?") ? "&" : "?"}callback=${callbackName}`;
+    document.body.appendChild(script);
+    window.setTimeout(() => finish(0), 8000);
+  });
 
 export default function App() {
   const [selectedPackage, setSelectedPackage] = useState<PackageId>("super");
-  const [localLeadCount, setLocalLeadCount] = useState(getLocalLeadCount);
-  const leadCount = useMemo(() => vocamateConfig.pricing.initialRegistered + localLeadCount, [localLeadCount]);
+  const [leadCount, setLeadCount] = useState(0);
+
+  const refreshLeadCount = useCallback(async () => {
+    setLeadCount(await getSheetLeadCount());
+  }, []);
+
+  useEffect(() => {
+    void refreshLeadCount();
+  }, [refreshLeadCount]);
 
   const selectPackage = (id: PackageId) => {
     setSelectedPackage(id);
@@ -39,7 +64,7 @@ export default function App() {
         <EcosystemSection />
         <PricingSection selectedPackage={selectedPackage} leadCount={leadCount} onSelect={selectPackage} />
         <RoadmapSection />
-        <PreorderFormSection selectedPackage={selectedPackage} onSelect={setSelectedPackage} onSuccess={() => setLocalLeadCount(getLocalLeadCount())} />
+        <PreorderFormSection selectedPackage={selectedPackage} onSelect={setSelectedPackage} onSuccess={() => window.setTimeout(() => void refreshLeadCount(), 700)} />
       </main>
       <Footer />
     </>

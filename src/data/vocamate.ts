@@ -12,9 +12,16 @@ export interface PreorderPackage {
   featured?: boolean;
 }
 
+const configuredWebhook = import.meta.env.VITE_SHEETS_WEBHOOK_URL?.trim();
+const liveWebhook =
+  "https://script.google.com/macros/s/AKfycby3uOJzNE7nI0vx4ptyZbdBcLv-9TVcBcuNhDVxTJZIfMnIShR_2coh2ELXKa0arhhY/exec";
+
 export const vocamateConfig = {
   brand: "VocaMate AI",
-  sheetsWebhookUrl: import.meta.env.VITE_SHEETS_WEBHOOK_URL ?? "",
+  sheetsWebhookUrl:
+    configuredWebhook && !configuredWebhook.includes("DEPLOYMENT_ID")
+      ? configuredWebhook
+      : liveWebhook,
   images: {
     hero: "/images/vocamate-hero.webp",
     infographic: "/images/vocamate-infographic.jpg",
@@ -60,7 +67,7 @@ export const vocamateConfig = {
   pricing: {
     title: "Đồng hành cùng VocaMate AI từ những phiên bản đầu tiên",
     description: "Đặt trước càng sớm, ưu đãi càng sâu. Giữ suất 0đ để khảo sát; chỉ cọc 50.000đ khi chính thức mở.",
-    initialRegistered: 48,
+    initialRegistered: 0,
     target: 100,
     packages: [
       {

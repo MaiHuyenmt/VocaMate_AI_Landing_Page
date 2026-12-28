@@ -19,8 +19,8 @@ export function SolutionSection() {
         <div className="mt-14 overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-              <thead><tr className="bg-[#1F2937] text-white"><th className="p-4">Tiêu chí</th><th className="p-4">Máy đọc thẻ thường (~150k)</th><th className="p-4">App điện thoại / iPad</th><th className="bg-[#2E8F83] p-4">VocaMate AI</th></tr></thead>
-              <tbody>{solution.comparison.map((row) => <tr key={row[0]} className="border-t border-slate-100">{row.map((cell, index) => <td key={cell} className={`p-4 ${index === 3 ? "bg-[#EFF9F7] font-bold text-[#246F67]" : index === 0 ? "font-bold" : "text-slate-600"}`}>{cell}</td>)}</tr>)}</tbody>
+              <thead><tr className="bg-[#1F2937] text-white"><th className="p-4">Tiêu chí</th><th className="p-4">Máy đọc thẻ thường</th><th className="p-4">App điện thoại / iPad</th><th className="bg-[#2E8F83] p-4">VocaMate AI</th></tr></thead>
+              <tbody>{solution.comparison.map((row) => <tr key={row[0]} className="border-t border-slate-100">{row.map((cell, index) => <td key={cell} className={`p-4 ${index === 3 ? "bg-[#EFF9F7] font-bold text-[#246F67]" : cell === "Không" ? "font-bold text-red-600" : index === 0 ? "font-bold" : "text-slate-600"}`}>{cell}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </div>

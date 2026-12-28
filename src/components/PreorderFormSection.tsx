@@ -15,6 +15,24 @@ interface Lead {
   createdAt: string;
 }
 
+const WEBHOOK_PATTERN = /^https:\/\/script\.google\.com\/(a\/)?macros\/.+\/exec$/;
+
+async function sendToSheet(rawUrl: string, lead: Lead) {
+  const url = rawUrl.trim();
+  // URL thiếu https:// sẽ bị trình duyệt gửi về chính website và trả về lỗi 405.
+  if (!WEBHOOK_PATTERN.test(url)) {
+    throw new Error(`VITE_SHEETS_WEBHOOK_URL không hợp lệ: "${rawUrl}". Cần dạng https://script.google.com/macros/s/.../exec`);
+  }
+  // text/plain giúp tránh preflight OPTIONS mà Apps Script không hỗ trợ.
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ ...lead, package: lead.packageId })
+  });
+  const result = await response.json();
+  if (result.status !== "ok") throw new Error(result.message ?? "Apps Script báo lỗi");
+}
+
 export function PreorderFormSection({ selectedPackage, onSelect, onSuccess }: Props) {
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -42,14 +60,10 @@ export function PreorderFormSection({ selectedPackage, onSelect, onSuccess }: Pr
 
       if (sheetsWebhookUrl) {
         try {
-          await fetch(sheetsWebhookUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(lead)
-          });
+          await sendToSheet(sheetsWebhookUrl, lead);
           setStatus(preorderForm.success);
-        } catch {
+        } catch (error) {
+          console.error("Gửi Google Sheets thất bại:", error);
           setStatus("Đã lưu đăng ký trên thiết bị này. Kết nối Google Sheets đang tạm lỗi — đội ngũ sẽ kiểm tra lại.");
         }
       } else {
