@@ -80,20 +80,20 @@ export function PreorderFormSection({ selectedPackage, onSelect, onSuccess }: Pr
 
   return (
     <section id="preorder-form" className="bg-voca-cream py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-2 md:items-center lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-2 md:items-center lg:px-10">
         <div>
           <p className="text-sm font-black uppercase tracking-wide text-voca-mint">Giữ suất trước — chọn gói sau</p>
           <h2 className="mt-4 text-4xl font-black leading-tight text-voca-navy">{preorderForm.title}</h2>
           <p className="mt-5 text-slate-600">Điền 4 thông tin dưới đây. Đội ngũ sẽ gửi xác nhận qua Zalo và cập nhật khi bản chạy thử Tháng 3 sẵn sàng.</p>
           <p className="mt-5 rounded-2xl bg-white p-4 text-sm font-bold text-voca-mint">✓ Không cần thanh toán ngay — chỉ đăng ký quan tâm.</p>
         </div>
-        <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-xl md:p-8">
-          <label className="block text-sm font-bold">Họ tên / Cách gọi<input name="name" required placeholder="Nguyễn Văn A" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-voca-mint" /></label>
-          <label className="mt-4 block text-sm font-bold">Số điện thoại / Zalo<input name="phone" required pattern="[0-9+ ]{9,15}" placeholder="0900 000 000" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-voca-mint" /></label>
-          <label className="mt-4 block text-sm font-bold">Độ tuổi của bé<select name="age" required defaultValue="" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-voca-mint"><option value="" disabled>Chọn độ tuổi</option>{preorderForm.ageOptions.map((age) => <option key={age}>{age}</option>)}</select></label>
-          <label className="mt-4 block text-sm font-bold">Gói ưu đãi<select value={selectedPackage} onChange={(event) => onSelect(event.target.value as PackageId)} required className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-voca-mint">{pricing.packages.map((pkg) => <option key={pkg.id} value={pkg.id}>{pkg.shortName}</option>)}</select></label>
-          <button disabled={submitting} className="mt-6 w-full rounded-full bg-voca-amber px-5 py-4 font-black text-voca-navy shadow-lg shadow-amber-200 hover:bg-voca-amber-hover disabled:opacity-60">{submitting ? "Đang xác nhận..." : "Xác nhận giữ suất ưu đãi →"}</button>
-          <p role="status" className="mt-4 min-h-6 text-center text-sm font-bold text-voca-mint">{status}</p>
+        <form onSubmit={submit} className="w-full rounded-3xl bg-white p-4 shadow-xl sm:p-6 md:p-8">
+          <label className="block text-sm font-bold">Họ tên / Cách gọi<input name="name" required placeholder="Nguyễn Văn A" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint" /></label>
+          <label className="mt-4 block text-sm font-bold">Số điện thoại / Zalo<input name="phone" required pattern="[0-9+ ]{9,15}" placeholder="0900 000 000" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint" /></label>
+          <label className="mt-4 block text-sm font-bold">Độ tuổi của bé<select name="age" required defaultValue="" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint"><option value="" disabled>Chọn độ tuổi</option>{preorderForm.ageOptions.map((age) => <option key={age}>{age}</option>)}</select></label>
+          <label className="mt-4 block text-sm font-bold">Gói ưu đãi<select value={selectedPackage} onChange={(event) => onSelect(event.target.value as PackageId)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint">{pricing.packages.map((pkg) => <option key={pkg.id} value={pkg.id}>{pkg.shortName}</option>)}</select></label>
+          <button disabled={submitting} className="mt-6 min-h-12 w-full whitespace-nowrap rounded-full bg-voca-amber px-4 py-4 text-base font-black text-voca-navy shadow-lg shadow-amber-200 hover:bg-voca-amber-hover disabled:opacity-60">{submitting ? "Đang xác nhận..." : "Xác nhận giữ suất ưu đãi →"}</button>
+          <p role="status" className="mt-4 min-h-12 text-center text-sm font-bold leading-6 text-voca-mint">{status}</p>
         </form>
       </div>
     </section>

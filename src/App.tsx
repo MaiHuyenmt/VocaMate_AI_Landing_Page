@@ -54,7 +54,7 @@ export default function App() {
   };
 
   return (
-    <>
+    <div className="w-full overflow-x-hidden">
       <Navbar />
       <main>
         <HeroSection />
@@ -65,6 +65,6 @@ export default function App() {
         <PreorderFormSection selectedPackage={selectedPackage} onSelect={setSelectedPackage} onSuccess={() => window.setTimeout(() => void refreshLeadCount(), 700)} />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

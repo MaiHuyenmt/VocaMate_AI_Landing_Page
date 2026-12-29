@@ -103,7 +103,7 @@ export const vocamateConfig = {
   },
   pricing: {
     title: "Giữ suất sớm, tiết kiệm đến 30%",
-    description: "Giá dự kiến của bộ khởi đầu là 800.000đ. Trong giai đoạn khảo sát, bố mẹ có thể đăng ký miễn phí. Ưu đãi áp dụng theo thứ tự đăng ký.",
+    description: "Giá dự kiến của bộ khởi đầu là 1.490.000đ. Trong giai đoạn khảo sát, bố mẹ có thể đăng ký miễn phí. Ưu đãi áp dụng theo thứ tự đăng ký.",
     initialRegistered: 0,
     target: 100,
     packages: [
@@ -112,10 +112,10 @@ export const vocamateConfig = {
         name: "Super Early Bird",
         shortName: "Super Early Bird -30%",
         discount: 30,
-        price: 560000,
-        originalPrice: 800000,
+        price: 1043000,
+        originalPrice: 1490000,
         quantity: "20 suất đầu tiên",
-        benefits: ["Bộ gốc + 01 bộ Skin tự chọn", "Ưu tiên nhận máy sớm nhất", "Mời test bản POC"],
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Tặng kèm 01 bộ Skin trang trí tự chọn", "Ưu tiên nhận máy sớm nhất + mời test bản POC"],
         featured: true
       },
       {
@@ -123,30 +123,30 @@ export const vocamateConfig = {
         name: "Early Bird",
         shortName: "Early Bird -20%",
         discount: 20,
-        price: 640000,
-        originalPrice: 800000,
+        price: 1192000,
+        originalPrice: 1490000,
         quantity: "30 suất tiếp theo",
-        benefits: ["Bộ gốc + 01 bộ thẻ mở rộng (50 thẻ)", "Ưu tiên giao hàng đợt 1"]
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Tặng kèm 01 bộ thẻ chủ đề mở rộng (50 thẻ)", "Ưu tiên giao hàng đợt 1"]
       },
       {
         id: "pioneer",
-        name: "Người Tiên Phong (Pioneer)",
-        shortName: "Pioneer -10%",
+        name: "Tiên Phong",
+        shortName: "Tiên Phong -10%",
         discount: 10,
-        price: 720000,
-        originalPrice: 800000,
+        price: 1341000,
+        originalPrice: 1490000,
         quantity: "50 suất tiếp theo",
-        benefits: ["Bộ gốc", "Dùng thử 3 tháng báo cáo nâng cao"]
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Miễn phí dùng thử 3 tháng gói báo cáo nâng cao"]
       },
       {
         id: "standard",
-        name: "Đặt Trước Tiêu Chuẩn",
-        shortName: "Tiêu chuẩn -5%",
+        name: "Tiêu Chuẩn",
+        shortName: "Tiêu Chuẩn -5%",
         discount: 5,
-        price: 760000,
-        originalPrice: 800000,
-        quantity: "Đến hết tháng 8/2027",
-        benefits: ["Bộ gốc", "Miễn phí vận chuyển toàn quốc"]
+        price: 1415000,
+        originalPrice: 1490000,
+        quantity: "Không giới hạn (đến hết tháng 8)",
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Miễn phí vận chuyển toàn quốc khi mở bán"]
       }
     ] satisfies PreorderPackage[],
     policy: ["Giữ suất 0đ trong giai đoạn khảo sát / cọc 50.000đ", "Không thu đủ tiền trước khi giao", "Hoàn cọc 100% trong 24h nếu đổi ý", "Bảo hành 1 đổi 1 trong 30 ngày"]

@@ -46,7 +46,7 @@ export function SolutionSection() {
             <table className="w-full min-w-[720px] border-collapse text-left text-sm">
               <thead>
                 <tr className="bg-voca-navy text-white">
-                  <th className="p-4">Tiêu chí</th>
+                  <th className="sticky left-0 z-20 bg-voca-navy p-4">Tiêu chí</th>
                   <th className="p-4">Máy đọc thẻ thường</th>
                   <th className="p-4">App điện thoại / iPad</th>
                   <th className="bg-voca-mint p-4">VocaMate AI</th>
@@ -56,7 +56,7 @@ export function SolutionSection() {
                 {solution.comparison.map((row) => (
                   <tr key={row[0]} className="border-t border-slate-100">
                     {row.map((cell, index) => (
-                      <td key={`${row[0]}-${index}`} className={`p-4 ${index === 3 ? "bg-voca-mint/10 font-bold text-voca-mint" : cell === "Không" ? "font-bold text-[#DC2626]" : index === 0 ? "font-bold text-voca-navy" : "text-slate-600"}`}>
+                      <td key={`${row[0]}-${index}`} className={`p-4 ${index === 3 ? "bg-voca-mint/10 font-bold text-voca-mint" : cell === "Không" ? "font-bold text-[#DC2626]" : index === 0 ? "sticky left-0 z-10 bg-white font-bold text-voca-navy" : "text-slate-600"}`}>
                         {cell}
                       </td>
                     ))}

@@ -17,7 +17,7 @@ export function RoadmapSection() {
           ))}
         </div>
       </div>
-      <div id="hoi-dap" className="mx-auto mt-20 max-w-7xl scroll-mt-24 px-6 lg:px-10">
+      <div id="hoi-dap" className="mx-auto mt-20 max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-10">
         <div className="relative overflow-hidden rounded-[2.5rem] bg-voca-cream p-6 md:p-10">
           <div className="absolute -right-10 -top-10 size-40 rounded-full bg-voca-amber/25 blur-2xl" aria-hidden="true"></div>
           <div className="absolute -bottom-16 left-[36%] size-44 rounded-full bg-voca-ai-purple/15 blur-3xl" aria-hidden="true"></div>
@@ -26,7 +26,7 @@ export function RoadmapSection() {
               <p className="inline-flex rounded-full bg-voca-mint/15 px-3 py-1.5 text-xs font-black uppercase tracking-[.14em] text-voca-mint">Giải đáp nhanh</p>
               <h2 className="mt-4 text-3xl font-black leading-tight text-voca-navy md:text-4xl">Bố mẹ thường hỏi</h2>
               <p className="mt-3 text-sm leading-6 text-voca-navy-soft/75">Giải đáp những điều bố mẹ quan tâm nhất trước khi giữ suất cho bé.</p>
-              <img src="/assets/faq-family-learning.webp" alt="Mẹ và bé đang cùng học VocaMate AI" className="mt-5 max-h-[380px] w-full object-contain" />
+              <img src="/assets/faq-family-learning.webp" alt="Mẹ và bé đang cùng học VocaMate AI" className="mx-auto mt-5 max-h-[300px] w-full max-w-[420px] object-contain md:max-h-[380px]" />
               <div className="mt-4 rounded-2xl border border-voca-amber/35 bg-white/85 p-4 text-sm leading-6 text-voca-navy-soft/80">
                 <b className="block text-voca-navy">Bố mẹ cần thêm thông tin?</b>
                 Đội ngũ VocaMate AI sẽ xác nhận qua Zalo sau khi nhận đăng ký.
@@ -39,12 +39,12 @@ export function RoadmapSection() {
                 <i className="block h-4 w-1.5 rotate-[5deg] rounded-full bg-voca-amber"></i>
               </span>
               {roadmap.faq.map((item, index) => (
-                <details key={item.question} open={index === 0} className="group rounded-2xl border border-voca-navy/10 bg-white p-5 shadow-[0_8px_24px_rgba(20,36,71,.06)]">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 font-black text-voca-navy marker:hidden">
+                <details key={item.question} open={index === 0} className="group rounded-2xl border border-voca-navy/10 bg-white p-4 shadow-[0_8px_24px_rgba(20,36,71,.06)] sm:p-5">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 font-black text-voca-navy marker:hidden">
                     <span className="grid size-7 shrink-0 place-items-center rounded-full bg-voca-mint/15 text-sm text-voca-mint group-open:hidden">+</span>
                     <img src="/assets/faq-question-icon.png" alt="" aria-hidden="true" className="hidden size-8 shrink-0 object-contain group-open:block" />
-                    <span>{item.question}</span>
-                    <span className="ml-auto grid size-7 place-items-center rounded-full bg-voca-cream text-voca-navy group-open:rotate-45">+</span>
+                    <span className="min-w-0 flex-1">{item.question}</span>
+                    <span className="ml-auto grid size-7 shrink-0 place-items-center rounded-full bg-voca-cream text-voca-navy group-open:rotate-45">+</span>
                   </summary>
                   <p className="mt-4 pl-10 text-sm leading-6 text-voca-navy-soft/75">{item.answer}</p>
                 </details>
