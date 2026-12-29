@@ -133,7 +133,7 @@ npm run deploy
 ### Kiểm tra sau deploy
 
 - Mở link HTTPS được hosting cung cấp.
-- Kiểm tra các ảnh `/images/vocamate-hero.webp`, `/images/vocamate-infographic.jpg`, `/images/vocamate-logo.webp`.
+- Kiểm tra các ảnh `/images/vocamate-hero.webp`, `/images/vocamate-infographic.jpg` và bộ brand `/brand/vocamate.svg`, `/brand/favicon.svg`.
 - Thử reload trực tiếp ở URL gốc và cuộn tới `#solution`, `#pricing`, `#preorder-form`.
 - Gửi form test. Khi chưa có webhook, form vẫn lưu lead vào `localStorage` và hiện thông báo xác nhận.
 

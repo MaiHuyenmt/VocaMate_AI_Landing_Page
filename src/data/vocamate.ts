@@ -23,18 +23,20 @@ export const vocamateConfig = {
       ? configuredWebhook
       : liveWebhook,
   images: {
-    hero: "/images/vocamate-hero.webp",
+    hero: "/assets/product.webp",
     infographic: "/images/vocamate-infographic.jpg",
     fallback: "/images/fallback.svg"
   },
   hero: {
-    tagline: "DÀNH CHO BÉ 4–8 TUỔI • HỌC TIẾNG ANH KHÔNG MÀN HÌNH",
-    headline: "VocaMate AI — Máy đọc thẻ AI giúp bé phát âm chuẩn bản xứ mà không cần điện thoại",
-    subheadline: "Quẹt thẻ là học, AI lắng nghe và sửa trực tiếp từng lỗi phát âm (như mất âm cuối) theo thời gian thực. Bảo vệ đôi mắt của con, giải phóng nỗi lo kèm học mỗi tối cho bố mẹ.",
+    tagline: "MÁY ĐỌC THẺ AI • CHO BÉ 4–8 TUỔI",
+    headline: "Bé luyện nói,",
+    headlineAccent: "AI lắng nghe",
+    subheadline: "VocaMate AI là máy đọc thẻ tiếng Anh cho bé 4–8 tuổi. Bé chọn thẻ, nghe mẫu rõ ràng, AI lắng nghe và gợi ý cách sửa từng âm ngay trên máy.",
+    note: "Chưa cần đặt cọc · Dự kiến giao tháng 9/2027",
     benefits: [
-      { title: "100% không màn hình", text: "Tránh cận thị, không còn cảnh con lén bấm sang YouTube hay game." },
-      { title: "AI sửa phát âm chuẩn xác", text: "Nhận diện giọng trẻ em, phản hồi ngay qua giọng đọc khích lệ và đèn báo màu." },
-      { title: "Học như chơi, lâu chán", text: "Thiết kế nhỏ gọn, thay đổi phụ kiện skin và mở rộng kho thẻ theo sở thích." }
+      { title: "Không màn hình", text: "Bé học tập trung, không cận thị." },
+      { title: "AI sửa phát âm", text: "Phản hồi ngay sau mỗi lần đọc." },
+      { title: "100 thẻ từ vựng", text: "Chủ đề phong phú, bé không chán." }
     ]
   },
   painPoints: {
@@ -46,7 +48,34 @@ export const vocamateConfig = {
     ]
   },
   solution: {
-    title: "3 bước đơn giản để bé tự giác luyện nói mỗi ngày",
+    title: "Từ tấm thẻ đến tiếng nói của con",
+    intro: "Bé chọn thẻ quen thuộc, nghe mẫu, đọc theo và nhận phản hồi ngay trên máy. Mỗi lần đúng là một bước tiến nhỏ.",
+    lessons: [
+      {
+        title: "Chọn một tấm thẻ",
+        text: "Bé thích chú cún? Chỉ cần đưa thẻ “dog” vào khe trên máy. VocaMate AI đọc từ tiếng Anh và giải thích nghĩa cho bé.",
+        image: "/assets/01-card.webp",
+        alt: "Đưa thẻ hình chú chó vào máy"
+      },
+      {
+        title: "Nghe mẫu rồi đọc theo",
+        text: "Bé bấm nút micro màu vàng và nói “dog”. AI lắng nghe từng âm, kể cả âm /ɡ/ ở cuối từ mà bé có thể bỏ sót.",
+        image: "/assets/02-speak.webp",
+        alt: "Bé luyện nói với VocaMate AI"
+      },
+      {
+        title: "Nhìn đèn để biết cách sửa",
+        text: "Xanh: bé đọc tốt và được cộng sao. Vàng: máy gợi ý âm cần sửa. Hồng: máy đọc chậm để bé thử lại.",
+        image: "/assets/03-feedback.webp",
+        alt: "Ba đèn báo xanh, vàng và hồng"
+      },
+      {
+        title: "Cùng bố mẹ xem tiến bộ",
+        text: "Bé tích sao để nhận thưởng. Bố mẹ xem lại những từ con đã tập và theo dõi phát âm qua web hoặc ứng dụng.",
+        image: "/assets/04-rewards.webp",
+        alt: "Minh họa báo cáo tiến độ dành cho bố mẹ"
+      }
+    ],
     steps: [
       { title: "Quẹt thẻ", text: "Chọn chủ đề con yêu thích và quẹt thẻ vào máy." },
       { title: "Nghe & Đọc theo", text: "Bé nghe phát âm chuẩn và bắt chước ngay." },
@@ -60,13 +89,21 @@ export const vocamateConfig = {
     ]
   },
   ecosystem: {
-    title: "Một chiếc máy nhỏ, mở ra cả thế giới tiếng Anh theo từng giai đoạn của bé",
+    title: "Hôm nay bé muốn học từ gì?",
+    intro: "Bộ khởi đầu gồm máy VocaMate AI dùng pin sạc, 100 thẻ từ vựng, cáp sạc và hướng dẫn nhanh.",
+    topics: [
+      { title: "lion", meaning: "Sư tử", image: "/assets/topic-animals.svg" },
+      { title: "apple", meaning: "Quả táo", image: "/assets/topic-fruits.svg" },
+      { title: "car", meaning: "Ô tô", image: "/assets/topic-vehicles.svg" },
+      { title: "burger", meaning: "Bánh mì kẹp", image: "/assets/topic-foods.svg" },
+      { title: "house", meaning: "Ngôi nhà", image: "/assets/topic-daily-life.svg" }
+    ],
     standard: ["01 Máy VocaMate AI (nhựa ABS, bo góc, pin sạc)", "100 thẻ từ vựng nền tảng", "Cáp sạc + HDSD nhanh"],
     extension: ["Kho thẻ chủ đề: Gia đình, Trường học, Phương tiện, Động vật, Cambridge Starters...", "Phụ kiện Skin cá nhân hóa: ốp silicon, mũ, áo, kính", "Web/App theo dõi cho bố mẹ"]
   },
   pricing: {
-    title: "Đồng hành cùng VocaMate AI từ những phiên bản đầu tiên",
-    description: "Đặt trước càng sớm, ưu đãi càng sâu. Giữ suất 0đ để khảo sát; chỉ cọc 50.000đ khi chính thức mở.",
+    title: "Giữ suất sớm, tiết kiệm đến 30%",
+    description: "Giá dự kiến của bộ khởi đầu là 800.000đ. Trong giai đoạn khảo sát, bố mẹ có thể đăng ký miễn phí. Ưu đãi áp dụng theo thứ tự đăng ký.",
     initialRegistered: 0,
     target: 100,
     packages: [
@@ -108,7 +145,7 @@ export const vocamateConfig = {
         discount: 5,
         price: 760000,
         originalPrice: 800000,
-        quantity: "Không giới hạn (đến hết T8)",
+        quantity: "Đến hết tháng 8/2027",
         benefits: ["Bộ gốc", "Miễn phí vận chuyển toàn quốc"]
       }
     ] satisfies PreorderPackage[],
@@ -120,6 +157,12 @@ export const vocamateConfig = {
       { date: "Tháng 03/2027", title: "POC & vỏ 3D", text: "Hoàn thiện nguyên mẫu chạy thử và thiết kế vỏ." },
       { date: "Tháng 06/2027", title: "Pre-order chính thức", text: "Mở đặt trước chính thức và xác nhận số lượng." },
       { date: "Tháng 09/2027", title: "Ra mắt & giao hàng", text: "Giao máy theo thứ tự đăng ký và gói ưu đãi." }
+    ],
+    faq: [
+      { question: "Khi nào gia đình có thể nhận máy?", answer: "VocaMate AI đang được phát triển. Dự kiến tháng 3/2027 có nguyên mẫu chạy thử, tháng 6/2027 mở đặt trước và tháng 9/2027 bắt đầu giao theo thứ tự đăng ký và gói ưu đãi." },
+      { question: "Giữ suất 0đ có cần chuyển khoản không?", answer: "Không. Khi mở đặt trước chính thức, khoản cọc là 50.000đ. Bố mẹ không phải trả toàn bộ tiền trước khi giao máy." },
+      { question: "Nếu đổi ý, bố mẹ có được hoàn cọc?", answer: "Theo chính sách dự kiến, VocaMate AI hoàn 100% tiền cọc trong 24 giờ nếu bố mẹ đổi ý. Máy có chính sách bảo hành một đổi một trong 30 ngày." },
+      { question: "Bé có cần dùng điện thoại để học?", answer: "Bé nghe mẫu, nói vào micro và nhận phản hồi ngay trên máy. Phần web và ứng dụng dành cho bố mẹ theo dõi tiến độ." }
     ]
   },
   preorderForm: {

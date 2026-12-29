@@ -3,7 +3,6 @@ import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { PainPointsSection } from "./components/PainPointsSection";
 import { SolutionSection } from "./components/SolutionSection";
-import { EcosystemSection } from "./components/EcosystemSection";
 import { PricingSection } from "./components/PricingSection";
 import { RoadmapSection } from "./components/RoadmapSection";
 import { PreorderFormSection } from "./components/PreorderFormSection";
@@ -61,7 +60,6 @@ export default function App() {
         <HeroSection />
         <PainPointsSection />
         <SolutionSection />
-        <EcosystemSection />
         <PricingSection selectedPackage={selectedPackage} leadCount={leadCount} onSelect={selectPackage} />
         <RoadmapSection />
         <PreorderFormSection selectedPackage={selectedPackage} onSelect={setSelectedPackage} onSuccess={() => window.setTimeout(() => void refreshLeadCount(), 700)} />

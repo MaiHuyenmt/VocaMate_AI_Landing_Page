@@ -3,33 +3,66 @@ import { vocamateConfig } from "../data/vocamate";
 export function HeroSection() {
   const { hero, images } = vocamateConfig;
   return (
-    <section id="top" className="overflow-hidden bg-[#FFFDF9] py-10 md:py-14 lg:py-16">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
-        <div className="order-2 lg:order-1 lg:col-span-7">
-          <p className="inline-flex rounded-full bg-[#EAF7F4] px-4 py-2 text-xs font-black tracking-wide text-[#246F67]">{hero.tagline}</p>
-          <h1 className="mt-5 text-4xl font-black leading-[1.12] tracking-tight text-[#1F2937] md:text-[3rem] lg:text-[2.9rem] xl:text-[3.1rem]">{hero.headline}</h1>
-          <p className="mt-5 text-base leading-7 text-slate-600 md:text-lg">{hero.subheadline}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#preorder-form" className="rounded-2xl bg-[#E66B50] px-6 py-4 font-bold text-white shadow-lg shadow-orange-200 hover:-translate-y-0.5">Đặt trước ưu đãi tới 30% →</a>
-            <a href="#solution" className="rounded-2xl border border-slate-200 bg-white px-6 py-4 font-bold text-[#1F2937] hover:border-[#2E8F83]">Xem cách máy hoạt động</a>
+    <section id="top" className="overflow-hidden bg-voca-cream pb-16 pt-10 md:pb-20 md:pt-14">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12 lg:px-10">
+        <div className="order-2 lg:order-1 lg:col-span-6">
+          <p className="inline-flex rounded-full bg-white px-4 py-2 text-xs font-black tracking-wide text-voca-mint shadow-sm">{hero.tagline}</p>
+          <h1 className="mt-5 whitespace-nowrap text-[3.15rem] font-black leading-[1.08] tracking-tight text-voca-navy sm:text-[4.15rem] md:text-[5rem] xl:text-[5.75rem]">
+            {hero.headline}<br />
+            <span className="relative inline-block bg-gradient-to-r from-[#075A9F] via-[#0A519F] to-[#20268A] bg-clip-text text-transparent">
+              {hero.headlineAccent}
+              <img src="/assets/hero-underline.png" alt="" aria-hidden="true" className="absolute -bottom-[35px] left-1/2 h-[50px] w-[500px] max-w-full -translate-x-1/2 " />
+
+            </span>
+          </h1>
+          <p className="mt-7 max-w-xl text-base leading-7 text-voca-navy-soft/80 md:text-lg">{hero.subheadline}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#preorder-form" className="rounded-full bg-voca-amber px-6 py-4 font-black text-voca-navy shadow-lg shadow-amber-200 hover:-translate-y-0.5 hover:bg-voca-amber-hover">Giữ suất 0đ →</a>
+            <a href="#solution" className="rounded-full border border-voca-navy/15 bg-white px-6 py-4 font-black text-voca-navy hover:border-voca-mint">Xem cách học</a>
           </div>
-          <div className="mt-6 grid gap-2.5 sm:grid-cols-3">
+          <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-voca-navy-soft/70">
+            <img src="/assets/hero-security-tick.png" alt="" aria-hidden="true" className="size-9 shrink-0 object-contain" />
+            <span>{hero.note}</span>
+          </p>
+        </div>
+        <div className="order-1 lg:order-2 lg:col-span-6">
+          <div className="relative mx-auto aspect-[1.12] w-full max-w-[600px]" aria-label="Máy VocaMate AI với thẻ học tiếng Anh">
+            <div className="absolute bottom-[10%] left-[8%] h-[55%] w-[84%] rounded-[48%_52%_45%_55%] bg-voca-amber/35" aria-hidden="true"></div>
+            <svg viewBox="0 0 600 536" className="absolute inset-0 z-[15] h-full w-full" fill="none" aria-hidden="true">
+              <path d="M122 418 C96 370 112 304 168 270" stroke="#F5B82E" strokeWidth="7" strokeLinecap="round" strokeDasharray="12 13" />
+              <path d="M166 270 C210 236 250 220 300 205" stroke="#F5B82E" strokeWidth="7" strokeLinecap="round" strokeDasharray="12 13" />
+              <path d="M454 138 C492 166 512 210 484 242 C462 268 424 278 382 286" stroke="#F5B82E" strokeWidth="7" strokeLinecap="round" strokeDasharray="12 13" />
+            </svg>
+
+            <img src="/assets/hero-dog-speech.png" alt="" aria-hidden="true" className="absolute left-[1%] top-[12%] z-10 w-[42%] object-contain" />
+            <img src="/assets/hero-yellow-star.png" alt="" aria-hidden="true" className="absolute left-[13%] top-[3%] z-10 w-[9%] object-contain" />
+            <img src="/assets/hero-purple-star.png" alt="" aria-hidden="true" className="absolute right-[5%] bottom-[7%] z-10 w-[13%] object-contain" />
+
+            <div className="absolute bottom-[2%] left-[50%] z-20 h-[86%] w-[78%] -translate-x-1/2">
+              <img src={images.hero} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = images.fallback; }} alt="VocaMate AI - máy đọc thẻ gấu kem học tiếng Anh" className="h-full w-full object-contain" />
+            </div>
+
+            <img src="/assets/hero-apple-card.png" alt="" aria-hidden="true" className="absolute right-[3%] top-[11%] z-30 w-[24%] -rotate-[1deg] object-contain" />
+            <img src="/assets/hero-car-card.png" alt="" aria-hidden="true" className="absolute bottom-[2%] left-[0%] z-30 w-[26%] object-contain" />
+            <img src="/assets/hero-sound-waves.png" alt="" aria-hidden="true" className="absolute bottom-[22%] right-[1%] z-30 w-[23%] object-contain" />
+          </div>
+        </div>
+      </div>
+      <div className="mx-auto mt-10 grid max-w-7xl gap-3 px-6 md:grid-cols-3 lg:px-10">
             {hero.benefits.map((item, index) => (
-              <div key={item.title} className="rounded-2xl border border-slate-100 bg-white p-3 shadow-sm">
-                <span className="grid size-8 place-items-center rounded-xl bg-[#FFF0EB] font-black text-[#E66B50]">{index + 1}</span>
-                <h3 className="mt-2 font-bold text-[#1F2937]">{item.title}</h3>
-                <p className="mt-1 text-xs leading-5 text-slate-500">{item.text}</p>
+              <div key={item.title} className="flex items-center gap-4 rounded-3xl bg-white p-5 shadow-[0_10px_30px_rgba(20,36,71,.08)]">
+                <img
+                  src={index === 0 ? "/assets/benefit-no-screen.png" : index === 1 ? "/assets/benefit-ai-mic.png" : "/assets/benefit-cards.png"}
+                  alt=""
+                  aria-hidden="true"
+                  className="size-14 shrink-0 rounded-full object-contain"
+                />
+                <div>
+                  <h3 className="font-black text-voca-navy">{item.title}</h3>
+                  <p className="mt-1 text-sm text-voca-navy-soft/70">{item.text}</p>
+                </div>
               </div>
             ))}
-          </div>
-        </div>
-        <div className="order-1 lg:order-2 lg:col-span-5">
-          <div className="relative mx-auto w-full max-w-[540px] lg:max-w-[600px]">
-            <img src={images.hero} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = images.fallback; }} alt="VocaMate AI - máy đọc thẻ học tiếng Anh" className="aspect-square w-full rounded-3xl object-contain shadow-[0_20px_55px_rgba(60,40,20,.14)]" />
-            <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-2 text-xs font-black text-[#246F67] shadow-md">Đèn báo 3 màu AI</span>
-            <span className="absolute bottom-3 right-3 rounded-full bg-[#1F2937]/95 px-3 py-2 text-xs font-black text-white shadow-md">124 × 92 mm</span>
-          </div>
-        </div>
       </div>
     </section>
   );

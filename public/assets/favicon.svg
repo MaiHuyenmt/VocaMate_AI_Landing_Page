@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="152 8 42 42" role="img"><title>VocaMate AI</title><defs>
+<linearGradient id="blue"><stop stop-color="#075A9F"/><stop offset=".39" stop-color="#0A519F"/><stop offset=".61" stop-color="#192C89"/><stop offset="1" stop-color="#20268A"/></linearGradient>
+<linearGradient id="purple" x1="0" y1=".85" x2=".93" y2=".15"><stop stop-color="#8363F4"/><stop offset=".52" stop-color="#C47EF1"/><stop offset="1" stop-color="#F384DF"/></linearGradient></defs><path fill="#8A4EE1" d="M160 20 C161.7 12 170.8 10.8 177.5 14.4 C181 16.3 185.1 15.8 189 18.9 C195 23.6 195.2 34.7 189.9 40.5 C185.8 45.1 180.9 45.2 175.1 44.3 C171.4 43.7 169.4 45.5 164.5 45 C151.5 43.6 148.2 25.7 160 20Z"/>
+<path fill="none" stroke="white" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round" d="M161.9 37.5 L168.45 22.85 175 37.5 M164.3 32.8 H172.65 M181.5 22.9 V37.5"/>
+</svg>
