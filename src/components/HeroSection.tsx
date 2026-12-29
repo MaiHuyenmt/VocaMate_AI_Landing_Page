@@ -27,16 +27,17 @@ export function HeroSection() {
         </div>
         <div className="order-1 lg:order-2 lg:col-span-6">
           <div className="relative mx-auto aspect-[1.12] w-full max-w-[600px]" aria-label="Máy VocaMate AI với thẻ học tiếng Anh">
-            <div className="absolute bottom-[10%] left-[8%] h-[55%] w-[84%] rounded-[48%_52%_45%_55%] bg-voca-amber/35" aria-hidden="true"></div>
+            <div className="absolute bottom-[5%] left-[1%] h-[66%] w-[98%] rounded-[48%_52%_45%_55%] bg-voca-amber/35" aria-hidden="true"></div>
             <svg viewBox="0 0 600 536" className="absolute inset-0 z-[15] h-full w-full" fill="none" aria-hidden="true">
               <path d="M122 418 C96 370 112 304 168 270" stroke="#F5B82E" strokeWidth="7" strokeLinecap="round" strokeDasharray="12 13" />
               <path d="M166 270 C210 236 250 220 300 205" stroke="#F5B82E" strokeWidth="7" strokeLinecap="round" strokeDasharray="12 13" />
               <path d="M454 138 C492 166 512 210 484 242 C462 268 424 278 382 286" stroke="#F5B82E" strokeWidth="7" strokeLinecap="round" strokeDasharray="12 13" />
             </svg>
 
-            <img src="/assets/hero-dog-speech.png" alt="" aria-hidden="true" className="absolute left-[1%] top-[12%] z-10 w-[42%] object-contain" />
+            <img src="/assets/hero-purple-rays.png" alt="" aria-hidden="true" className="absolute left-[10%] top-[3%] z-30 w-[30%] rotate-45 object-contain" />
             <img src="/assets/hero-yellow-star.png" alt="" aria-hidden="true" className="absolute left-[13%] top-[3%] z-10 w-[9%] object-contain" />
             <img src="/assets/hero-purple-star.png" alt="" aria-hidden="true" className="absolute right-[5%] bottom-[7%] z-10 w-[13%] object-contain" />
+            <img src="/assets/hero-dog-speech-left.png" alt="" aria-hidden="true" className="absolute left-[12%] top-[25%] z-30 w-[30%] -rotate-6 object-contain" />
 
             <div className="absolute bottom-[2%] left-[50%] z-20 h-[86%] w-[78%] -translate-x-1/2">
               <img src={images.hero} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = images.fallback; }} alt="VocaMate AI - máy đọc thẻ gấu kem học tiếng Anh" className="h-full w-full object-contain" />
