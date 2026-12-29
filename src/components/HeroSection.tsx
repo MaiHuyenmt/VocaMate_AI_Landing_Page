@@ -6,16 +6,17 @@ export function HeroSection() {
     <section id="top" className="overflow-hidden bg-voca-cream pb-16 pt-10 md:pb-20 md:pt-14">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
         <div className="order-1 text-center lg:order-1 lg:col-span-6 lg:text-left">
-          <p className="inline-flex rounded-full bg-white px-4 py-2 text-xs font-black tracking-wide text-voca-mint shadow-sm">{hero.tagline}</p>
           <h1 className="mt-5 text-[2.55rem] font-black leading-[1.08] tracking-tight text-voca-navy sm:text-[3.4rem] md:text-[4.25rem] lg:text-[4.8rem] xl:text-[5.25rem]">
             {hero.headline}<br />
             <span className="relative inline-block bg-gradient-to-r from-[#075A9F] via-[#0A519F] to-[#20268A] bg-clip-text text-transparent">
               {hero.headlineAccent}
-              <img src="/assets/hero-underline.png" alt="" aria-hidden="true" className="absolute -bottom-5 left-1/2 h-5 w-full max-w-[260px] -translate-x-1/2 object-fill sm:-bottom-6 sm:h-7 sm:max-w-[420px] md:-bottom-7 md:h-8 md:max-w-[500px]" />
+              <img src="/assets/hero-underline-new.png" alt="" aria-hidden="true" className="absolute -bottom-5 left-1/2 h-5 w-full max-w-[320px] -translate-x-1/2 object-fill sm:-bottom-5 sm:h-7 sm:max-w-[390px] md:-bottom-7 md:h-8 md:max-w-[500px]" />
 
             </span>
           </h1>
-          <p className="mx-auto mt-6 max-w-[340px] text-[15px] font-semibold leading-6 text-voca-navy-soft/85 text-pretty sm:max-w-[430px] sm:text-base md:max-w-[520px] md:text-lg lg:mx-0 lg:max-w-[520px] lg:text-left">{hero.subheadline}</p>
+          <p className="mx-auto mt-6 max-w-[340px] text-left text-[16px] font-medium leading-7 text-voca-navy-soft/85 text-pretty sm:max-w-[430px] sm:text-[17px] md:max-w-[520px] md:text-[18px] md:leading-8 lg:mx-0 lg:max-w-[520px]">
+            VocaMate AI là máy đọc thẻ tiếng Anh cho bé <strong className="font-black text-voca-navy">4–8 tuổi</strong>. Bé chọn thẻ, nghe mẫu rõ ràng, AI lắng nghe và gợi ý cách sửa từng âm ngay trên máy.
+          </p>
           <div className="mx-auto mt-7 grid w-full max-w-[380px] grid-cols-2 gap-3 sm:max-w-[430px] sm:gap-4 lg:mx-0 lg:justify-start">
             <a href="#preorder-form" className="flex min-h-14 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-voca-amber px-3 text-sm font-black text-voca-navy shadow-lg shadow-amber-200 hover:-translate-y-0.5 hover:bg-voca-amber-hover sm:px-5 sm:text-base">
               <span>Giữ suất 0đ</span>
