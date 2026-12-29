@@ -55,9 +55,7 @@ export function PricingSection({ selectedPackage, leadCount, onSelect, claimedBy
               className={`relative flex h-full cursor-pointer flex-col overflow-visible rounded-3xl p-6 text-voca-navy ${
                 soldOut
                   ? "border border-slate-300 bg-slate-200/90 text-slate-500 opacity-75"
-                  : pkg.featured
-                    ? `bg-voca-cream${selectedPackage === pkg.id ? " ring-4 ring-voca-amber" : ""}`
-                    : `bg-white${selectedPackage === pkg.id ? " ring-4 ring-voca-amber" : ""}`
+                  : `bg-white${selectedPackage === pkg.id ? " ring-4 ring-voca-amber" : ""}`
               }`}
             >
               {pkg.featured && (
