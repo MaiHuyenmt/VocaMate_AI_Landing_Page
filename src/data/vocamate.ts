@@ -10,6 +10,21 @@ export interface PreorderPackage {
   quantity: string;
   benefits: string[];
   featured?: boolean;
+  quota?: number;
+  claimedCount?: number;
+  soldOut?: boolean;
+}
+
+export type PackageClaims = Partial<Record<PackageId, number>>;
+
+export function isPreorderPackageSoldOut(
+  pkg: PreorderPackage,
+  claimedByPackage?: PackageClaims
+) {
+  if (pkg.soldOut) return true;
+  if (typeof pkg.quota !== "number") return false;
+  const claimed = (claimedByPackage?.[pkg.id] ?? 0) + (pkg.claimedCount ?? 0);
+  return claimed >= pkg.quota;
 }
 
 const configuredWebhook = import.meta.env.VITE_SHEETS_WEBHOOK_URL?.trim();
@@ -116,7 +131,9 @@ export const vocamateConfig = {
         originalPrice: 1490000,
         quantity: "20 suất đầu tiên",
         benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Tặng kèm 01 bộ Skin trang trí tự chọn", "Ưu tiên nhận máy sớm nhất + mời test bản POC"],
-        featured: true
+        featured: true,
+        quota: 20,
+        claimedCount: 0
       },
       {
         id: "early",
@@ -126,7 +143,9 @@ export const vocamateConfig = {
         price: 1192000,
         originalPrice: 1490000,
         quantity: "30 suất tiếp theo",
-        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Tặng kèm 01 bộ thẻ chủ đề mở rộng (50 thẻ)", "Ưu tiên giao hàng đợt 1"]
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Tặng kèm 01 bộ thẻ chủ đề mở rộng (50 thẻ)", "Ưu tiên giao hàng đợt 1"],
+        quota: 30,
+        claimedCount: 0
       },
       {
         id: "pioneer",
@@ -136,7 +155,9 @@ export const vocamateConfig = {
         price: 1341000,
         originalPrice: 1490000,
         quantity: "50 suất tiếp theo",
-        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Miễn phí dùng thử 3 tháng gói báo cáo nâng cao"]
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Miễn phí dùng thử 3 tháng gói báo cáo nâng cao"],
+        quota: 50,
+        claimedCount: 0
       },
       {
         id: "standard",
@@ -146,7 +167,10 @@ export const vocamateConfig = {
         price: 1415000,
         originalPrice: 1490000,
         quantity: "Không giới hạn (đến hết tháng 8)",
-        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Miễn phí vận chuyển toàn quốc khi mở bán"]
+        benefits: ["Bộ gốc (1 máy + 100 thẻ)", "Miễn phí vận chuyển toàn quốc khi mở bán"],
+        quota: undefined,
+        claimedCount: 0,
+        soldOut: false
       }
     ] satisfies PreorderPackage[],
     policy: ["Giữ suất 0đ trong giai đoạn khảo sát / cọc 50.000đ", "Không thu đủ tiền trước khi giao", "Hoàn cọc 100% trong 24h nếu đổi ý", "Bảo hành 1 đổi 1 trong 30 ngày"]

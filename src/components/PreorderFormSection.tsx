@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
-import { vocamateConfig, type PackageId } from "../data/vocamate";
+import { isPreorderPackageSoldOut, vocamateConfig, type PackageClaims, type PackageId } from "../data/vocamate";
 
 interface Props {
-  selectedPackage: PackageId;
+  selectedPackage: PackageId | null;
   onSelect: (id: PackageId) => void;
   onSuccess: () => void;
+  claimedByPackage?: PackageClaims;
 }
 
 interface Lead {
@@ -33,13 +34,22 @@ async function sendToSheet(rawUrl: string, lead: Lead) {
   if (result.status !== "ok") throw new Error(result.message ?? "Apps Script báo lỗi");
 }
 
-export function PreorderFormSection({ selectedPackage, onSelect, onSuccess }: Props) {
+export function PreorderFormSection({ selectedPackage, onSelect, onSuccess, claimedByPackage }: Props) {
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const { preorderForm, pricing, sheetsWebhookUrl } = vocamateConfig;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!selectedPackage) {
+      setStatus("Vui lòng chọn một gói còn suất.");
+      return;
+    }
+    const selectedPackageConfig = pricing.packages.find((pkg) => pkg.id === selectedPackage);
+    if (!selectedPackageConfig || isPreorderPackageSoldOut(selectedPackageConfig, claimedByPackage)) {
+      setStatus("Đã đủ số lượng");
+      return;
+    }
     const form = event.currentTarget;
     const data = new FormData(form);
     const lead: Lead = {
@@ -91,7 +101,13 @@ export function PreorderFormSection({ selectedPackage, onSelect, onSuccess }: Pr
           <label className="block text-sm font-bold">Họ tên / Cách gọi<input name="name" required placeholder="Nguyễn Văn A" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint" /></label>
           <label className="mt-4 block text-sm font-bold">Số điện thoại / Zalo<input name="phone" required pattern="[0-9+ ]{9,15}" placeholder="0900 000 000" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint" /></label>
           <label className="mt-4 block text-sm font-bold">Độ tuổi của bé<select name="age" required defaultValue="" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint"><option value="" disabled>Chọn độ tuổi</option>{preorderForm.ageOptions.map((age) => <option key={age}>{age}</option>)}</select></label>
-          <label className="mt-4 block text-sm font-bold">Gói ưu đãi<select value={selectedPackage} onChange={(event) => onSelect(event.target.value as PackageId)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint">{pricing.packages.map((pkg) => <option key={pkg.id} value={pkg.id}>{pkg.shortName}</option>)}</select></label>
+          <label className="mt-4 block text-sm font-bold">Gói ưu đãi<select value={selectedPackage ?? ""} onChange={(event) => onSelect(event.target.value as PackageId)} required className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-voca-mint">
+            <option value="" disabled>Chọn gói còn suất</option>
+            {pricing.packages.map((pkg) => {
+              const soldOut = isPreorderPackageSoldOut(pkg, claimedByPackage);
+              return <option key={pkg.id} value={pkg.id} disabled={soldOut}>{pkg.shortName}{soldOut ? " — (Đã đủ số lượng)" : ""}</option>;
+            })}
+          </select></label>
           <button disabled={submitting} className="mt-6 min-h-12 w-full whitespace-nowrap rounded-full bg-voca-amber px-4 py-4 text-base font-black text-voca-navy shadow-lg shadow-amber-200 hover:bg-voca-amber-hover disabled:opacity-60">{submitting ? "Đang xác nhận..." : "Xác nhận giữ suất ưu đãi →"}</button>
           <p role="status" className="mt-4 min-h-12 text-center text-sm font-bold leading-6 text-voca-mint">{status}</p>
         </form>
