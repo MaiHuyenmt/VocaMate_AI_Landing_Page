@@ -10,7 +10,14 @@ export function HeroSection() {
             {hero.headline}<br />
             <span className="relative inline-block bg-gradient-to-r from-[#075A9F] via-[#0A519F] to-[#20268A] bg-clip-text text-transparent">
               {hero.headlineAccent}
-              <img src="/assets/hero-underline-new.png" alt="" aria-hidden="true" className="absolute -bottom-5 left-1/2 h-5 w-full max-w-[320px] -translate-x-1/2 object-fill sm:-bottom-5 sm:h-7 sm:max-w-[390px] md:-bottom-7 md:h-8 md:max-w-[500px]" />
+              <svg
+                viewBox="0 0 500 48"
+                fill="none"
+                aria-hidden="true"
+                className="absolute -bottom-5 left-1/2 h-5 w-full max-w-[320px] -translate-x-1/2 overflow-visible sm:-bottom-5 sm:h-7 sm:max-w-[390px] md:-bottom-7 md:h-8 md:max-w-[500px]"
+              >
+                <path d="M20 20 C145 12 355 12 480 20" stroke="#F5B82E" strokeWidth="10" strokeLinecap="round" />
+              </svg>
 
             </span>
           </h1>
