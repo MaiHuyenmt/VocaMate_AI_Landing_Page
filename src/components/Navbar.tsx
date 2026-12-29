@@ -19,7 +19,7 @@ export function Navbar() {
           <span className="block h-0.5 w-6 bg-voca-navy"></span><span className="my-1.5 block h-0.5 w-6 bg-voca-navy"></span><span className="block h-0.5 w-6 bg-voca-navy"></span>
         </button>
         <nav className={`${open ? "flex" : "hidden"} absolute inset-x-5 top-17 flex-col gap-1 rounded-2xl bg-white p-3 shadow-xl md:static md:flex md:flex-row md:items-center md:gap-6 md:bg-transparent md:p-0 md:shadow-none`}>
-          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-semibold text-voca-navy-soft/80 hover:text-voca-mint">{label}</a>)}
+          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 text-sm font-black text-black hover:text-voca-mint">{label}</a>)}
           <a href="#preorder-form" onClick={() => setOpen(false)} className="rounded-full bg-voca-amber px-5 py-3 text-center text-sm font-black text-voca-navy shadow-md shadow-amber-200 hover:bg-voca-amber-hover">Giữ suất 0đ →</a>
         </nav>
       </div>
